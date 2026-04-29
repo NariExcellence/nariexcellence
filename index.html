@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nari Excellence | Total HR Solutions, Total Business Success</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --blue:    #738fbd;
+    --sky:     #a8c3d4;
+    --lav:     #dbd6df;
+    --blush:   #eec6c7;
+    --mauve:   #db88a4;
+    --rose:    #cc8eb1;
+    --dark:    #2a2a2e;
+    --darker:  #1e1e22;
+    --white:   #fff;
+    --offwhite:#faf8f9;
+    --grad: linear-gradient(135deg, var(--blue) 0%, var(--lav) 40%, var(--blush) 70%, var(--mauve) 100%);
+    --grad-soft: linear-gradient(135deg, #eaf0f8 0%, #f5f0f5 50%, #fdf0f3 100%);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--offwhite);
+    color: var(--dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ───────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 70px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(204,142,177,0.15);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 30px rgba(115,143,189,0.12); }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 38px; height: 38px;
+    background: var(--grad);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; font-weight: 700;
+    color: white; letter-spacing: 0.5px;
+  }
+  .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--dark); }
+  .nav-brand span { color: var(--mauve); }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--dark);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    position: relative; padding-bottom: 3px;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 1.5px;
+    background: var(--grad);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--mauve); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--grad);
+    color: white !important;
+    padding: 9px 22px !important;
+    border-radius: 50px;
+    font-size: 12px !important;
+    transition: opacity 0.3s, transform 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+  .nav-cta::after { display: none !important; }
+
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--dark); border-radius: 2px; transition: 0.3s; }
+
+  /* ── HERO ──────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(219,136,164,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -150px; left: -100px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(115,143,189,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-text { position: relative; z-index: 2; animation: fadeUp 0.9s ease both; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--mauve); font-weight: 600; margin-bottom: 22px;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 30px; height: 1px; background: var(--mauve); }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 5.5vw, 72px);
+    font-weight: 600; line-height: 1.1;
+    color: var(--darker); margin-bottom: 10px;
+  }
+  .hero-title em { font-style: italic; }
+  .hero-title .grad-text {
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-style: italic; color: var(--blue);
+    margin-bottom: 24px; font-weight: 400;
+  }
+
+  .hero-desc {
+    font-size: 15px; color: #5a5a6a; max-width: 470px;
+    margin-bottom: 42px; line-height: 1.85; font-weight: 300;
+  }
+
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--grad);
+    color: white; padding: 14px 32px; border-radius: 50px;
+    text-decoration: none; font-size: 13px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    transition: transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 8px 30px rgba(219,136,164,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(219,136,164,0.45); }
+
+  .btn-outline {
+    border: 1.5px solid var(--blue);
+    color: var(--blue); padding: 13px 30px; border-radius: 50px;
+    text-decoration: none; font-size: 13px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { background: var(--blue); color: white; }
+
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .hero-card {
+    background: white;
+    border-radius: 24px;
+    padding: 48px 40px;
+    box-shadow: 0 30px 80px rgba(115,143,189,0.18);
+    max-width: 380px; width: 100%;
+    position: relative;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+    border-radius: 26px;
+    background: var(--grad);
+    z-index: -1;
+  }
+
+  .hero-logo-area {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 32px;
+  }
+  .hero-logo-circle {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--grad);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 700; color: white;
+    flex-shrink: 0;
+  }
+  .hero-logo-text h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 700; color: var(--darker);
+  }
+  .hero-logo-text p { font-size: 11px; color: var(--mauve); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px;
+  }
+  .stat-box {
+    background: var(--grad-soft);
+    border-radius: 14px; padding: 18px 16px; text-align: center;
+  }
+  .stat-box .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 700;
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; line-height: 1;
+  }
+  .stat-box .label { font-size: 11px; color: #888; margin-top: 4px; letter-spacing: 0.05em; }
+
+  .hero-pill {
+    background: var(--grad);
+    color: white; border-radius: 50px; padding: 12px 20px;
+    font-size: 13px; font-weight: 500; text-align: center;
+  }
+
+  /* ── SECTIONS ──────────────────────────────────────────── */
+  section { padding: 96px 5%; }
+
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--mauve); font-weight: 600; margin-bottom: 14px;
+  }
+  .section-tag::before { content: ''; display: block; width: 24px; height: 1.5px; background: var(--mauve); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 600; line-height: 1.2; color: var(--darker);
+    margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--mauve); }
+
+  .section-sub {
+    font-size: 15px; color: #6b6b7b; max-width: 540px;
+    line-height: 1.85; font-weight: 300;
+  }
+
+  /* ── ABOUT ─────────────────────────────────────────────── */
+  #about {
+    background: var(--grad-soft);
+  }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; margin-top: 60px;
+  }
+
+  .about-left .big-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 2.5vw, 28px);
+    font-style: italic; font-weight: 500;
+    line-height: 1.5; color: var(--darker);
+    border-left: 3px solid var(--mauve);
+    padding-left: 24px; margin-bottom: 30px;
+  }
+  .about-left p {
+    font-size: 15px; color: #5a5a6a; line-height: 1.9; font-weight: 300; margin-bottom: 18px;
+  }
+
+  .promise-list { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+  .promise-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: white; border-radius: 14px; padding: 18px 20px;
+    box-shadow: 0 4px 20px rgba(115,143,189,0.08);
+  }
+  .promise-dot {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--grad);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 14px;
+  }
+  .promise-item h4 { font-size: 14px; font-weight: 600; color: var(--darker); margin-bottom: 3px; }
+  .promise-item p { font-size: 13px; color: #888; line-height: 1.6; font-weight: 300; }
+
+  .about-right {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .about-card {
+    background: white; border-radius: 20px; padding: 28px 22px;
+    box-shadow: 0 8px 30px rgba(115,143,189,0.1);
+    transition: transform 0.3s;
+  }
+  .about-card:hover { transform: translateY(-4px); }
+  .about-card:first-child { grid-column: span 2; background: var(--grad); color: white; }
+  .about-card:first-child h3 { color: white; }
+  .about-card:first-child p { color: rgba(255,255,255,0.85); }
+  .about-card .icon { font-size: 28px; margin-bottom: 12px; }
+  .about-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--darker); margin-bottom: 8px; }
+  .about-card p { font-size: 13px; color: #777; line-height: 1.7; font-weight: 300; }
+
+  /* ── SERVICES ──────────────────────────────────────────── */
+  #services { background: white; }
+  .services-intro {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 40px; align-items: end; margin-bottom: 60px;
+  }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+  }
+  .service-card {
+    background: var(--offwhite);
+    border-radius: 20px; padding: 36px 30px;
+    transition: all 0.3s; cursor: default;
+    border: 1px solid transparent;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--grad);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .service-card:hover { background: white; border-color: rgba(204,142,177,0.2); box-shadow: 0 20px 60px rgba(115,143,189,0.12); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 700; line-height: 1;
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 16px; opacity: 0.5;
+  }
+  .service-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--darker); margin-bottom: 12px; }
+  .service-card p { font-size: 13.5px; color: #777; line-height: 1.8; font-weight: 300; margin-bottom: 16px; }
+  .service-card ul { list-style: none; }
+  .service-card ul li { font-size: 13px; color: #888; padding: 4px 0; padding-left: 16px; position: relative; }
+  .service-card ul li::before { content: '·'; position: absolute; left: 0; color: var(--mauve); font-size: 18px; line-height: 1.3; }
+
+  /* ── APPROACH ──────────────────────────────────────────── */
+  #approach { background: var(--darker); }
+  #approach .section-tag { color: var(--blush); }
+  #approach .section-tag::before { background: var(--blush); }
+  #approach .section-title { color: white; }
+  #approach .section-sub { color: rgba(255,255,255,0.6); }
+
+  .approach-steps {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; margin-top: 60px; border-radius: 20px; overflow: hidden;
+  }
+  .step-card {
+    background: rgba(255,255,255,0.04);
+    padding: 40px 30px; position: relative;
+    transition: background 0.3s;
+    border-right: 1px solid rgba(255,255,255,0.06);
+  }
+  .step-card:hover { background: rgba(255,255,255,0.08); }
+  .step-card:last-child { border-right: none; }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px; font-weight: 700;
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; opacity: 0.4; line-height: 1;
+    margin-bottom: 20px;
+  }
+  .step-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: white; margin-bottom: 12px; }
+  .step-card p { font-size: 13.5px; color: rgba(255,255,255,0.55); line-height: 1.8; font-weight: 300; margin-bottom: 18px; }
+  .step-card ul { list-style: none; }
+  .step-card ul li { font-size: 13px; color: rgba(255,255,255,0.45); padding: 4px 0 4px 16px; position: relative; }
+  .step-card ul li::before { content: '—'; position: absolute; left: 0; color: var(--rose); font-size: 12px; }
+
+  .approach-quote {
+    margin-top: 60px; text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 2.8vw, 34px); font-style: italic;
+    color: rgba(255,255,255,0.85); font-weight: 400;
+    max-width: 600px; margin-left: auto; margin-right: auto;
+  }
+
+  /* ── PROCESS ───────────────────────────────────────────── */
+  #process { background: var(--offwhite); }
+  .process-track {
+    display: flex; gap: 0; margin-top: 60px;
+    position: relative;
+  }
+  .process-track::before {
+    content: '';
+    position: absolute; top: 32px; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--mauve));
+    z-index: 0;
+  }
+  .process-step {
+    flex: 1; text-align: center; position: relative; z-index: 1;
+    padding: 0 10px;
+  }
+  .process-bubble {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--grad);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 700; color: white;
+    box-shadow: 0 8px 24px rgba(219,136,164,0.35);
+    transition: transform 0.3s;
+  }
+  .process-step:hover .process-bubble { transform: scale(1.1) translateY(-4px); }
+  .process-step h4 { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 600; color: var(--darker); margin-bottom: 8px; }
+  .process-step p { font-size: 12.5px; color: #888; line-height: 1.6; font-weight: 300; }
+
+  /* ── WHO WE WORK WITH ──────────────────────────────────── */
+  #clients { background: white; }
+  .clients-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px; margin-top: 60px;
+  }
+  .client-card {
+    border: 1.5px solid rgba(204,142,177,0.15);
+    border-radius: 20px; padding: 32px 26px;
+    transition: all 0.3s; background: white;
+  }
+  .client-card:first-child { grid-column: span 1; }
+  .client-card:hover { border-color: var(--rose); box-shadow: 0 16px 48px rgba(219,136,164,0.12); transform: translateY(-3px); }
+  .client-icon { font-size: 32px; margin-bottom: 14px; }
+  .client-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--darker); margin-bottom: 10px; }
+  .client-card p { font-size: 13px; color: #888; margin-bottom: 14px; line-height: 1.7; font-weight: 300; }
+  .client-card ul { list-style: none; }
+  .client-card ul li { font-size: 12.5px; color: #999; padding: 3px 0 3px 14px; position: relative; }
+  .client-card ul li::before { content: '·'; position: absolute; left: 0; color: var(--mauve); font-size: 18px; line-height: 1.2; }
+
+  /* ── WHY CHOOSE ────────────────────────────────────────── */
+  #why { background: var(--grad-soft); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 60px;
+  }
+  .why-card {
+    background: white; border-radius: 18px; padding: 32px 26px;
+    box-shadow: 0 4px 20px rgba(115,143,189,0.07);
+    transition: all 0.3s;
+  }
+  .why-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(115,143,189,0.15); }
+  .why-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--grad); display: flex; align-items: center;
+    justify-content: center; font-size: 20px; margin-bottom: 18px;
+  }
+  .why-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--darker); margin-bottom: 10px; }
+  .why-card p { font-size: 13px; color: #888; line-height: 1.75; font-weight: 300; }
+
+  /* ── ENGAGEMENT ────────────────────────────────────────── */
+  #engagement { background: var(--darker); padding-top: 96px; padding-bottom: 96px; }
+  #engagement .section-tag { color: var(--blush); }
+  #engagement .section-tag::before { background: var(--blush); }
+  #engagement .section-title { color: white; }
+  .engagement-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 60px;
+  }
+  .eng-card {
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 36px 30px;
+    transition: all 0.3s; background: rgba(255,255,255,0.03);
+  }
+  .eng-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(219,136,164,0.3); }
+  .eng-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; font-weight: 500;
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 14px; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .eng-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: white; margin-bottom: 12px; }
+  .eng-card p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.8; font-weight: 300; }
+
+  /* ── CONTACT ───────────────────────────────────────────── */
+  #contact { background: white; }
+  .contact-wrapper {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 60px; align-items: start;
+  }
+  .contact-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 3vw, 42px); font-weight: 600;
+    color: var(--darker); margin-bottom: 16px; line-height: 1.2;
+  }
+  .contact-info h2 em { font-style: italic; color: var(--mauve); }
+  .contact-info > p { font-size: 15px; color: #777; line-height: 1.8; font-weight: 300; margin-bottom: 36px; }
+
+  .contact-details { display: flex; flex-direction: column; gap: 20px; }
+  .contact-row {
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--grad-soft); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+    border: 1px solid rgba(204,142,177,0.2);
+  }
+  .contact-row h4 { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mauve); font-weight: 600; margin-bottom: 4px; }
+  .contact-row p { font-size: 14px; color: var(--darker); font-weight: 400; }
+  .contact-row a { color: var(--blue); text-decoration: none; }
+  .contact-row a:hover { color: var(--mauve); }
+
+  .founder-box {
+    margin-top: 36px; background: var(--grad);
+    border-radius: 18px; padding: 28px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .founder-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 700; color: white; flex-shrink: 0;
+  }
+  .founder-box h4 { font-size: 16px; font-weight: 600; color: white; }
+  .founder-box p { font-size: 12px; color: rgba(255,255,255,0.8); margin-top: 2px; }
+
+  .contact-form {
+    background: var(--offwhite); border-radius: 24px; padding: 40px;
+  }
+  .contact-form h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--darker); margin-bottom: 28px; }
+
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #888; margin-bottom: 8px; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; padding: 14px 16px;
+    border: 1.5px solid rgba(204,142,177,0.2);
+    border-radius: 12px; font-size: 14px;
+    font-family: 'Jost', sans-serif; background: white;
+    color: var(--darker);
+    transition: border-color 0.3s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--mauve); }
+  .form-group textarea { height: 110px; resize: vertical; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-submit {
+    width: 100%; padding: 16px;
+    background: var(--grad); color: white;
+    border: none; border-radius: 50px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; cursor: pointer;
+    transition: opacity 0.3s, transform 0.2s;
+    font-family: 'Jost', sans-serif;
+  }
+  .form-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* ── FOOTER ────────────────────────────────────────────── */
+  footer {
+    background: var(--darker); color: rgba(255,255,255,0.6);
+    padding: 48px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 600; color: white;
+  }
+  .footer-brand span { color: var(--rose); }
+  .footer-tagline { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+  .footer-links { display: flex; gap: 28px; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 13px; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--rose); }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+  /* ── ANIMATIONS ────────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE ────────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    nav.open .nav-links {
+      display: flex; flex-direction: column;
+      position: absolute; top: 70px; left: 0; right: 0;
+      background: white; padding: 24px 5%;
+      border-bottom: 1px solid rgba(204,142,177,0.15);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+      gap: 18px;
+    }
+    .hero { grid-template-columns: 1fr; padding-top: 120px; }
+    .hero-visual { margin-top: 40px; }
+    .about-grid, .services-intro, .contact-wrapper { grid-template-columns: 1fr; gap: 40px; }
+    .about-right { grid-template-columns: 1fr; }
+    .about-card:first-child { grid-column: span 1; }
+    .services-grid { grid-template-columns: 1fr; }
+    .approach-steps { grid-template-columns: 1fr; }
+    .step-card { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .process-track { flex-direction: column; }
+    .process-track::before { display: none; }
+    .clients-grid, .why-grid, .engagement-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">NE</div>
+    <div class="nav-brand">Nari <span>Excellence</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Get In Touch</a></li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">HR Consultancy · Ahmedabad</div>
+    <h1 class="hero-title">
+      <em>Total HR Solutions,</em><br>
+      <span class="grad-text">Total Business</span><br>
+      Success.
+    </h1>
+    <p class="hero-tagline">Trusted Hiring Partner for Growing Businesses</p>
+    <p class="hero-desc">
+      We help startups, SMEs, and growing businesses build strong teams through
+      precision hiring — understanding both employer expectations and candidate potential,
+      ensuring the right fit for long-term success.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Start Hiring →</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-logo-area">
+        <div class="hero-logo-circle">NE</div>
+        <div class="hero-logo-text">
+          <h3>Nari Excellence</h3>
+          <p>HR Consultancy</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="num">100%</div>
+          <div class="label">Quality Focus</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">Fast</div>
+          <div class="label">Turnaround</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">End-to-End</div>
+          <div class="label">Recruitment</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">Trusted</div>
+          <div class="label">Partnership</div>
+        </div>
+      </div>
+      <div class="hero-pill">
+        🌟 Right Candidate · Right Role · Right Time
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="section-tag">Who We Are</div>
+    <h2 class="section-title">Built on <em>Reliability,</em><br>Speed & Quality</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-left reveal">
+      <div class="big-quote">
+        "We don't just fill positions — we help build teams that grow your business."
+      </div>
+      <p>Nari Excellence is a growing HR consultancy based in Ahmedabad, dedicated to helping startups, SMEs, and growing businesses build strong teams.</p>
+      <p>We specialize in understanding both employer expectations and candidate potential, ensuring the right fit for long-term success. With a focus on reliability, speed, and quality hiring, we act as a strategic hiring partner rather than just a service provider.</p>
+      <div class="promise-list">
+        <div class="promise-item">
+          <div class="promise-dot">✦</div>
+          <div>
+            <h4>Quality over Quantity</h4>
+            <p>Only relevant, thoroughly vetted candidates shared with you.</p>
+          </div>
+        </div>
+        <div class="promise-item">
+          <div class="promise-dot">✦</div>
+          <div>
+            <h4>Transparency</h4>
+            <p>Clear communication at every step of the hiring journey.</p>
+          </div>
+        </div>
+        <div class="promise-item">
+          <div class="promise-dot">✦</div>
+          <div>
+            <h4>Speed</h4>
+            <p>Quick turnaround time without compromising on fit.</p>
+          </div>
+        </div>
+        <div class="promise-item">
+          <div class="promise-dot">✦</div>
+          <div>
+            <h4>Trust</h4>
+            <p>Long-term client relationships built on honest delivery.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-right reveal">
+      <div class="about-card">
+        <div class="icon">🎯</div>
+        <h3>Our Approach</h3>
+        <p>Understand deeply → Filter smartly → Deliver quality candidates. A simple, powerful process that works.</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">🤝</div>
+        <h3>Strategic Partner</h3>
+        <p>We work as an extension of your team, not just a vendor.</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">📍</div>
+        <h3>Local Expertise</h3>
+        <p>Deep understanding of Ahmedabad & Gujarat talent landscape.</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">⚡</div>
+        <h3>Fast Delivery</h3>
+        <p>Candidate shortlisting within fast, agreed timelines.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-intro">
+    <div class="reveal">
+      <div class="section-tag">What We Offer</div>
+      <h2 class="section-title">End-to-End <em>Hiring</em><br>Solutions</h2>
+    </div>
+    <p class="section-sub reveal">We provide complete recruitment solutions tailored to your business — from understanding your needs to delivering the right talent at the right time.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <h3>Recruitment & Talent Acquisition</h3>
+      <p>End-to-end hiring support designed to help you find the right talent quickly and efficiently.</p>
+      <ul>
+        <li>Role understanding and requirement alignment</li>
+        <li>Targeted sourcing for relevant candidates</li>
+        <li>Support from sourcing to final selection</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <h3>Candidate Screening & Shortlisting</h3>
+      <p>We ensure you meet only the most suitable candidates, saving your time and effort.</p>
+      <ul>
+        <li>Skill and experience evaluation</li>
+        <li>Culture and role fit assessment</li>
+        <li>Shortlisting only high-quality profiles</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <h3>Interview Coordination</h3>
+      <p>Smooth and structured coordination to simplify your hiring process from start to finish.</p>
+      <ul>
+        <li>Scheduling interviews efficiently</li>
+        <li>Candidate briefing and follow-ups</li>
+        <li>Continuous communication support</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <h3>HR Consultancy & Advisory</h3>
+      <p>Practical HR guidance to help you build better hiring strategies and stronger teams.</p>
+      <ul>
+        <li>Hiring strategy support</li>
+        <li>Role clarity and structuring</li>
+        <li>Process improvement suggestions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach">
+  <div class="reveal">
+    <div class="section-tag">Our Method</div>
+    <h2 class="section-title">How We <em>Work</em></h2>
+    <p class="section-sub">A structured, three-step approach that ensures every candidate we present is perfectly aligned with your needs.</p>
+  </div>
+
+  <div class="approach-steps">
+    <div class="step-card reveal">
+      <div class="step-num">01</div>
+      <h3>Deep Requirement Understanding</h3>
+      <p>We start by gaining a complete understanding of your business, role expectations, and team environment.</p>
+      <ul>
+        <li>Understand business goals and hiring needs</li>
+        <li>Define role responsibilities and expectations</li>
+        <li>Evaluate required skills and mindset</li>
+        <li>Align with company culture and team dynamics</li>
+      </ul>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">02</div>
+      <h3>Focused Talent Sourcing</h3>
+      <p>We use a targeted sourcing strategy to identify candidates who match your exact requirements.</p>
+      <ul>
+        <li>Source through multiple verified channels</li>
+        <li>Focus on relevant profiles, not bulk applications</li>
+        <li>Target based on role-specific criteria</li>
+        <li>Build a strong pipeline of qualified talent</li>
+      </ul>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">03</div>
+      <h3>Careful Screening & Evaluation</h3>
+      <p>Every candidate is carefully evaluated before being shared to ensure quality and cultural fit.</p>
+      <ul>
+        <li>Assess skills, experience, and job relevance</li>
+        <li>Evaluate communication and professionalism</li>
+        <li>Check cultural alignment with your organization</li>
+        <li>Share only shortlisted, high-quality candidates</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="approach-quote reveal">"We don't just fill positions — we deliver the right fit."</p>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="reveal">
+    <div class="section-tag">Hiring Process</div>
+    <h2 class="section-title">Transparent <em>at Every Step</em></h2>
+  </div>
+
+  <div class="process-track">
+    <div class="process-step reveal">
+      <div class="process-bubble">1</div>
+      <h4>Requirement Analysis</h4>
+      <p>Understand role, team & culture</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="process-bubble">2</div>
+      <h4>Talent Sourcing</h4>
+      <p>Multi-channel proactive search</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="process-bubble">3</div>
+      <h4>Screening & Evaluation</h4>
+      <p>Skills & fit assessment</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="process-bubble">4</div>
+      <h4>Interview Coordination</h4>
+      <p>Schedule & brief all parties</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="process-bubble">5</div>
+      <h4>Final Selection</h4>
+      <p>Offer & onboarding assistance</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="reveal">
+    <div class="section-tag">Who We Serve</div>
+    <h2 class="section-title">Built for <em>Growing</em> Businesses</h2>
+    <p class="section-sub">Whether you're a startup finding your footing or an SME scaling operations — we have the right hiring solution for you.</p>
+  </div>
+
+  <div class="clients-grid">
+    <div class="client-card reveal">
+      <div class="client-icon">🏢</div>
+      <h3>Small & Medium Enterprises</h3>
+      <p>We support established SMEs in building strong, reliable teams to scale operations efficiently.</p>
+      <ul>
+        <li>Structured hiring support for growing teams</li>
+        <li>Focus on stability and long-term hires</li>
+        <li>Faster hiring without compromising quality</li>
+      </ul>
+    </div>
+    <div class="client-card reveal">
+      <div class="client-icon">🚀</div>
+      <h3>Startups & Growing Businesses</h3>
+      <p>We help fast-growing companies build teams quickly while maintaining the right quality and fit.</p>
+      <ul>
+        <li>Quick turnaround hiring solutions</li>
+        <li>Flexible support for evolving roles</li>
+        <li>Focus on culture and growth alignment</li>
+      </ul>
+    </div>
+    <div class="client-card reveal">
+      <div class="client-icon">📍</div>
+      <h3>Local & Regional Companies</h3>
+      <p>We work closely with businesses across Ahmedabad and Gujarat, understanding local hiring challenges.</p>
+      <ul>
+        <li>Strong understanding of local talent market</li>
+        <li>Faster access to relevant candidates</li>
+        <li>Personalized and accessible support</li>
+      </ul>
+    </div>
+    <div class="client-card reveal">
+      <div class="client-icon">🛍️</div>
+      <h3>Retail, Services & Operations</h3>
+      <p>Specialized hiring for customer-facing and operations-driven roles with consistent availability.</p>
+      <ul>
+        <li>Hiring for front-line and operational roles</li>
+        <li>Focus on communication and reliability</li>
+        <li>Consistent candidate availability</li>
+      </ul>
+    </div>
+    <div class="client-card reveal">
+      <div class="client-icon">✨</div>
+      <h3>Any Quality-First Organization</h3>
+      <p>We partner with businesses that value hiring the right talent, not just filling positions quickly.</p>
+      <ul>
+        <li>Quality-first recruitment approach</li>
+        <li>Long-term hiring support</li>
+        <li>Trusted partnership mindset</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section id="why">
+  <div class="reveal">
+    <div class="section-tag">Why Choose Us</div>
+    <h2 class="section-title">What Makes Us <em>Different</em></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">🎯</div>
+      <h3>Professional & Reliable</h3>
+      <p>Structured and dependable hiring approach with clear communication at every stage. Commitment to quality delivery.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">⚡</div>
+      <h3>Quick Turnaround</h3>
+      <p>Faster sourcing and shortlisting. Reduced hiring time through an efficient and smooth process.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🤝</div>
+      <h3>Personalized Solutions</h3>
+      <p>Customized hiring strategy with role-specific candidate targeting and flexible support based on your requirements.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🌱</div>
+      <h3>Long-term Focus</h3>
+      <p>Quality hires with long-term value. Focus on stability, performance, and hiring aligned with growth goals.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">👩‍💼</div>
+      <h3>Founder-Led Service</h3>
+      <p>Personalized attention to every requirement. Faster decision-making with strong ownership and responsibility.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">📍</div>
+      <h3>Local Expertise</h3>
+      <p>Access to relevant local talent with better cultural and role alignment. Faster hiring with market insight.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ENGAGEMENT -->
+<section id="engagement">
+  <div class="reveal">
+    <div class="section-tag">How We Engage</div>
+    <h2 class="section-title">Flexible. Transparent.<br><em>Committed.</em></h2>
+  </div>
+  <div class="engagement-grid">
+    <div class="eng-card reveal">
+      <div class="eng-num">Model 01</div>
+      <h3>Flexible Hiring Solutions</h3>
+      <p>We adapt to your hiring pace — whether you need one hire or ten, we scale our support accordingly with no rigid contracts.</p>
+    </div>
+    <div class="eng-card reveal">
+      <div class="eng-num">Model 02</div>
+      <h3>Transparent Pricing</h3>
+      <p>Clear, upfront pricing with no hidden fees. You know exactly what you're paying for from the very first conversation.</p>
+    </div>
+    <div class="eng-card reveal">
+      <div class="eng-num">Model 03</div>
+      <h3>Quality-First Delivery</h3>
+      <p>Every candidate we present has been thoroughly vetted. We commit to presenting only candidates we genuinely believe will succeed in your role.</p>
+    </div>
+    <div class="eng-card reveal">
+      <div class="eng-num">Model 04</div>
+      <h3>Partnership Approach</h3>
+      <p>We work as an extension of your team — available for ongoing hiring needs and long-term HR advisory as your business grows.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-tag">Let's Talk</div>
+    <h2 class="section-title">Ready to Hire <em>Smarter?</em></h2>
+  </div>
+
+  <div class="contact-wrapper">
+    <div class="contact-info reveal">
+      <h2>Let's Build<br>Your <em>Dream Team</em></h2>
+      <p>We are committed to helping businesses build strong, capable, and reliable teams. The right people in the right roles make all the difference.</p>
+
+      <div class="contact-details">
+        <div class="contact-row">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Phone</h4>
+            <p><a href="tel:+919725155603">+91 97251 55603</a></p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p><a href="mailto:nariexcellence@gmail.com">nariexcellence@gmail.com</a></p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Location</h4>
+            <p>D/204, Nicolian Heights, Near Giriraj Complex,<br>Opp Jivan Wadi, Nikol Gam Road,<br>Nikol, Ahmedabad – 382350</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="founder-box">
+        <div class="founder-avatar">D</div>
+        <div>
+          <h4>Disha Mayani</h4>
+          <p>Founder, Nari Excellence HR Consultancy</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <h3>Send Us a Message</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full Name" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Company / Organization</label>
+        <input type="text" placeholder="Company Name" />
+      </div>
+      <div class="form-group">
+        <label>Hiring Need</label>
+        <select>
+          <option value="">Select your requirement</option>
+          <option>Recruitment & Talent Acquisition</option>
+          <option>Bulk Hiring</option>
+          <option>Niche / Specialized Hiring</option>
+          <option>Startup Team Building</option>
+          <option>HR Advisory</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your hiring needs..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit()">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Nari <span>Excellence</span></div>
+    <div class="footer-tagline">Total HR Solutions, Total Business Success</div>
+  </div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#approach">Approach</a>
+    <a href="#clients">Clients</a>
+    <a href="#why">Why Us</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 Nari Excellence. All rights reserved.</div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    navbar.classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => navbar.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit() {
+    alert('Thank you for reaching out! Disha will get back to you very soon.\n\n📞 +91 97251 55603\n✉ nariexcellence@gmail.com');
+  }
+</script>
+</body>
+</html>
